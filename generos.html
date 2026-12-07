@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Géneros teatrales</title>
+
+    <style>
+
+        body {
+            background-color: #F0E6CB;
+            color: #240808;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+        }
+
+        header {
+            background-color: #240808;
+            color: #F0E6CB;
+            padding: 35px;
+        }
+
+        header h1 {
+            color: #CD9F65;
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            background-color: #6E151A;
+            padding: 15px;
+        }
+
+        nav a {
+            color: #F0E6CB;
+            text-decoration: none;
+            padding: 12px;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: #B32E33;
+            border-radius: 8px;
+        }
+
+        section {
+            padding: 30px;
+        }
+
+        h2 {
+            color: #6E151A;
+            font-family: Georgia, serif;
+        }
+
+        .introduccion {
+            max-width: 850px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .contenedor {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 85%;
+            margin: 30px auto;
+        }
+
+        .genero {
+            background-color: #F7F0E2;
+            border: 4px double #CD9F65;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .genero h3 {
+            color: #6E151A;
+            font-family: Georgia, serif;
+        }
+
+        .genero p {
+            line-height: 1.6;
+        }
+
+        .genero img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 4px solid #CD9F65;
+            border-radius: 10px;
+        }
+
+        .mensaje {
+            background-color: #6E151A;
+            color: #F0E6CB;
+            padding: 30px;
+        }
+
+        .mensaje h2 {
+            color: #CD9F65;
+        }
+
+        footer {
+            background-color: #240808;
+            color: #F0E6CB;
+            padding: 20px;
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 20px;
+            }
+
+            nav a {
+                display: block;
+            }
+
+            .contenedor {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
+
+            section {
+                padding: 15px;
+            }
+
+            .genero img {
+                height: 190px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>✧ Los géneros teatrales ✧</h1>
+        <p>Descubre las diferentes formas de contar historias sobre un escenario.</p>
+    </header>
+
+    <marquee bgcolor="#6E151A" direction="left" scrollamount="5">
+    <font color="#F0E6CB" size="4">
+        ✧ ¡Descubre los diferentes géneros teatrales! ✧
+        Drama • Comedia • Tragedia • Musical • Farsa •
+    </font>
+</marquee>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="presentacion.html">Presentación</a>
+        <a href="elementos.html">Elementos del teatro</a>
+        <a href="historia.html">Historia</a>
+        <a href="beneficios.html">Beneficios</a>
+    </nav>
+
+    <section>
+
+        <h2>¿Qué son los géneros teatrales?</h2>
+
+        <div class="introduccion">
+
+            <p>
+                Los géneros teatrales son las diferentes formas
+                en las que se representan las historias en el teatro.
+                Cada uno tiene características especiales y puede
+                transmitir distintas emociones al público.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>Conoce los principales géneros</h2>
+
+        <div class="contenedor">
+
+            <div class="genero">
+
+                <h3>🎭 1. Tragedia</h3>
+
+                <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=800"
+                alt="Representación de una obra teatral">
+
+                <p>
+                    La tragedia presenta historias serias en las que
+                    los personajes enfrentan problemas, conflictos
+                    y situaciones difíciles. Busca provocar emociones
+                    y reflexión en el público.
+                </p>
+
+            </div>
+
+            <div class="genero">
+
+                <h3>😂 2. Comedia</h3>
+
+                <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=800"
+                alt="Presentación teatral">
+
+                <p>
+                    La comedia tiene como propósito divertir y hacer
+                    reír al público. Sus historias suelen incluir
+                    situaciones divertidas, confusiones y personajes
+                    graciosos.
+                </p>
+
+            </div>
+
+            <div class="genero">
+
+                <h3>✨ 3. Drama</h3>
+
+                <img src="https://images.unsplash.com/photo-1507924538820-ede94a04019d?w=800"
+                alt="Escenario de teatro">
+
+                <p>
+                    El drama representa situaciones de la vida
+                    cotidiana y conflictos humanos. Sus historias
+                    pueden mostrar sentimientos, problemas familiares
+                    y decisiones importantes.
+                </p>
+
+            </div>
+
+            <div class="genero">
+
+                <h3>🎶 4. Musical</h3>
+
+                <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=800"
+                alt="Presentación musical">
+
+                <p>
+                    El teatro musical combina actuación, música,
+                    canciones y baile

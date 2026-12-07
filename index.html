@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club de Teatro CETIS 128</title>
+
+    <style>
+        body {
+            background-color: #F0E6CB;
+            color: #240808;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background-color: #6E151A;
+            text-align: center;
+            padding: 35px;
+            color: #F0E6CB;
+        }
+
+        /* BOTON DEL MENU */
+
+        #btnMenu {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1100;
+            background: #240808;
+            color: #F0E6CB;
+            border: none;
+            font-size: 20px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #btnMenu:hover {
+            background: #B32E33;
+        }
+
+        /* MENU VERTICAL */
+
+        .menu-vertical {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #240808;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .menu-vertical h2 {
+            text-align: center;
+            color: #CD9F65;
+        }
+
+        .menu-vertical a {
+            display: block;
+            text-decoration: none;
+            background-color: #F0E6CB;
+            color: #240808;
+            padding: 12px;
+            margin: 10px 0;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .menu-vertical a:hover {
+            background-color: #CD9F65;
+        }
+
+        #menu.oculto {
+            display: none;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+
+        main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 0 30px 30px 30px;
+            box-sizing: border-box;
+            transition: margin .3s ease, width .3s ease;
+        }
+
+        main.sinMenu {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 40px 0;
+            border-bottom: 2px dashed #CD9F65;
+        }
+
+        /* MENU HORIZONTAL */
+
+        .anclaje {
+            text-align: center;
+            background-color: #240808;
+            padding: 20px;
+        }
+
+        .anclaje a {
+            display: inline-block;
+            color: #F0E6CB;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            text-decoration: none;
+            padding: 12px;
+        }
+
+        .anclaje a:hover {
+            background-color: #B32E33;
+            border-radius: 10px;
+        }
+
+        /* GALERIA */
+
+        #galeria {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .titulo-galeria {
+            font-size: 40px;
+            font-family: Georgia, serif;
+            color: #6E151A;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo-galeria {
+            font-size: 17px;
+            color: #240808;
+            margin-bottom: 30px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 85%;
+            margin: auto;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border: 3px solid #CD9F65;
+            border-radius: 12px;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.05);
+        }
+
+        /* INSCRIPCIONES */
+
+        #inscripciones input,
+        #inscripciones textarea {
+            padding: 10px;
+            border: 1px solid #CD9F65;
+            border-radius: 8px;
+        }
+
+        #inscripciones textarea {
+            width: 250px;
+            height: 80px;
+        }
+
+        #inscripciones input[type="submit"] {
+            background-color: #6E151A;
+            color: #F0E6CB;
+            cursor: pointer;
+            padding: 12px 20px;
+        }
+
+        /* INFORMACION */
+
+        #informacion {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .titulo-teatro {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            color: #6E151A;
+            margin-bottom: 30px;
+        }
+
+        .contenido-teatro {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .contenido-teatro p {
+            font-size: 18px;
+        }
+
+        .teatro {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .escenario {
+            position: relative;
+            width: 80%;
+            max-width: 450px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .escenario img {
+            width: 100%;
+            display: block;
+            border: 5px solid #CD9F65;
+            border-radius: 12px;
+        }
+
+        .cortina {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: #6E151A;
+            transition: transform 2s;
+        }
+
+        .izquierda {
+            left: 0;
+        }
+
+        .derecha {
+            right: 0;
+        }
+
+        .escenario.mostrar .izquierda {
+            transform: translateX(-100%);
+        }
+
+        .escenario.mostrar .derecha {
+            transform: translateX(100%);
+        }
+
+        .teatro button {
+            background: #6E151A;
+            color: #F0E6CB;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .cambiar-color {
+            background: #240808 !important;
+            margin: 5px;
+        }
+
+        main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 0 30px 30px 30px;
+            box-sizing: border-box;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 600px) {
+            .menu-vertical {
+                width: 200px;
+            }
+
+            main {
+                margin-left: 0;
+                width: 100%;
+                padding: 0 10px;
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            .anclaje {
+                padding: 10px;
+            }
+
+            nav {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            nav a {
+                max-width: none;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr 1fr;
+                width: 100%;
+                gap: 10px;
+            }
+
+            .galeria img {
+                height: 120px;
+            }
+
+            .titulo-galeria {
+                font-size: 28px;
+            }
+
+            .titulo-teatro {
+                font-size: 26px;
+            }
+
+            #galeria,
+            #informacion {
+                padding: 15px;
+            }
+        }
+
+        /* TABLET */
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            button {
+                width: auto;
+            }
+        }
+
+        /* COMPUTADORA */
+
+        @media (min-width: 901px) {
+            button {
+                width: auto;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <button id="btnMenu" onclick="mostrarMenu()">☰ Menú</button>
+
+    <div class="menu-vertical" id="menu">
+
+        <h2>🎭 Explora el teatro</h2>
+
+        <a href="presentacion.html">Presentación de teatro</a>
+        <a href="generos.html">Géneros teatrales</a>
+        <a href="historia.html">Historia del teatro</a>
+        <a href="beneficios.html">Beneficios del teatro</a>
+         <a href="tipos.html">Tipos del teatro</a>
+
+    </div>
+
+    <main id="contenido">
+
+        <header>
+            <h1>✧ TEATRO DEL CETIS 128 ✧</h1>
+            <h3>Descubre los maravillosos talentos teatrales</h3>
+            <p>Un espacio para descubrir y compartir.</p>
+        </header>
+
+        <!-- MENU HORIZONTAL -->
+
+        <nav class="anclaje">
+            <a href="#inicio">Inicio</a>
+            <a href="#galeria">Galería</a>
+            <a href="#inscripciones">Inscripciones</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <!-- INICIO -->
+
+        <section id="inicio" class="bienvenida">
+
+            <h2>¡Descubre la pasión del teatro!</h2>
+
+            <p>
+                Bienvenidos a CLUB DE TEATRO, un espacio dedicado
+                a descubrir y desarrollar las habilidades de nuestros
+                estudiantes mediante diferentes actividades.
+            </p>
+
+            <p>
+                Aquí podrás conocer el club de teatro del CETIS,
+                participar en nuevas experiencias y compartir tus talentos.
+            </p>
+
+        </section>
+
+        <section class="teatro">
+
+            <h2>✧ Se abre el telón ✧</h2>
+
+            <div class="escenario" id="escenario">
+
+                <img src="https://www.teatroenvalencia.com/admin/assets/img/en-un-lugar-quijote_1140_800_web_20200401094245.jpg"
+                    alt="Escenario teatral">
+
+                <div class="cortina izquierda"></div>
+                <div class="cortina derecha"></div>
+
+            </div>
+
+            <button onclick="document.getElementById('escenario').classList.toggle('mostrar')">
+                Abrir / Cerrar telón 🎭
+            </button>
+
+            <button class="cambiar-color" onclick="cambiarColor()">
+                Cambiar color 🎨
+            </button>
+
+        </section>
+
+        <!-- GALERIA -->
+
+        <section id="galeria">
+
+            <h1 class="titulo-galeria">Nuestra Galería</h1>
+
+            <p class="subtitulo-galeria">
+                Un escenario lleno de arte, talento y emociones
+            </p>
+
+            <div class="galeria">
+
+                <img src="https://i.pinimg.com/736x/2f/d0/5b/2fd05b5cfb3c5341d724bf18ca3a4aea.jpg" alt="Teatro">
+
+                <img src="https://i.pinimg.com/1200x/4c/1d/44/4c1d44957e43a36304dab47d10f4d92b.jpg" alt="Actores">
+
+                <img src="https://tse4.mm.bing.net/th/id/OIP.DqrZ1expFKwSgAChWnx9aQHaI0?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="Escenario">
+
+                <img src="https://i.pinimg.com/1200x/d4/0d/6f/d40d6feae1f83312c7d002976a1f20c9.jpg" alt="Presentación">
+
+                <img src="https://i.pinimg.com/736x/bd/45/8e/bd458e57031db6809898fd8bafdb5437.jpg" alt="Actuación">
+
+                <img src="https://i.pinimg.com/1200x/e2/fc/cb/e2fccbd6108896d2fdeb7f6525f99bfe.jpg" alt="Evento">
+
+                <img src="https://i.pinimg.com/736x/2f/94/bc/2f94bcda5cd31602e1e67499827c5795.jpg" alt="Música">
+
+                <img src="https://i.pinimg.com/736x/28/91/9d/28919d075921d5c1567c687ab103fc98.jpg" alt="Espectáculo">
+
+            </div>
+
+        </section>
+
+        <!-- INSCRIPCIONES -->
+
+        <section id="inscripciones">
+
+            <h2>✧ Inscripciones al Club de Teatro ✧</h2>
+
+            <p>
+                ¡Descubre tu talento y forma parte de nuestro grupo teatral!
+            </p>
+
+            <form id="formulario">
+
+                <p>Nombre:</p>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+                <p>Semestre:</p>
+                <input type="text" id="semestre" placeholder="Escribe tu semestre">
+
+                <p>Grupo:</p>
+                <input type="text" id="grupo" placeholder="Escribe tu grupo">
+
+                <p>¿Qué área del teatro te interesa?</p>
+
+                <input type="checkbox" name="area" value="Actuación"> Actuación
+                <br>
+                <input type="checkbox" name="area" value="Escenografía"> Escenografía
+                <br>
+                <input type="checkbox" name="area" value="Vestuario"> Vestuario
+                <br>
+                <input type="checkbox" name="area" value="Maquillaje teatral"> Maquillaje teatral
+                <br>
+                <input type="checkbox" name="area" value="Iluminación"> Iluminación
+
+                <p>¿Tienes experiencia en teatro?</p>
+
+                <input type="radio" name="experiencia" value="Sí"> Sí
+                <br>
+                <input type="radio" name="experiencia" value="No"> No
+
+                <p>¿Por qué quieres participar?</p>
+
+                <textarea id="motivo" placeholder="Escribe tu respuesta"></textarea>
+
+                <br><br>
+
+                <input type="submit" value="Enviar inscripción">
+
+            </form>
+
+            <h2>Estos son los datos introducidos</h2>
+
+            <p id="resultado"></p>
+
+        </section>
+
+        <!-- CONTACTO -->
+
+        <section id="contacto">
+
+            <h2>✧ Contáctanos ✧</h2>
+
+            <p>
+                ¿Te interesa conocer más sobre nuestro Club de teatro?
+                Acércate a Difusión Cultural del CETIS 128.
+            </p>
+
+            <p>
+                O si tienes dudas de otro tipo, puedes contactarnos.
+            </p>
+
+            <p>¡Ven y descubre nuestras artes!</p>
+
+            <p>¡El escenario te está esperando!</p>
+
+            <p>631 20948</p>
+
+        </section>
+
+        <!-- NUESTRO GRUPO -->
+
+        <section id="grupo">
+
+            <h2>✧ Nuestro grupo de teatro ✧</h2>
+
+            <p>
+                Somos estudiantes apasionados por el arte,
+                la actuación y la expresión escénica.
+            </p>
+
+            <p>
+                Nuestro grupo busca desarrollar la creatividad,
+                la imaginación y el talento de cada estudiante
+                a través del teatro.
+            </p>
+
+            <p>
+                Juntos damos vida a historias y compartimos
+                emociones sobre el escenario.
+            </p>
+
+        </section>
+
+
+        <section id="informacion">
+
+            <h1 class="titulo-teatro">
+                ✧ El maravilloso mundo del teatro ✧
+            </h1>
+
+            <div class="contenido-teatro">
+
+                <h2>Bienvenidos al mundo del teatro</h2>
+
+                <p>
+                    Descubre el maravilloso arte de representar
+                    historias, expresar emociones y dar vida
+                    a personajes sobre un escenario.
+                </p>
+
+                <p>
+                    Descubre tu talento y forma parte de nuestro grupo teatral.
+                </p>
+
+                <p>꧁⋆𖦹🎭🎪 𖦹𐬺꧂</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        function mostrarMenu() {
+
+            document.getElementById("menu").classList.toggle("oculto");
+
+            document.getElementById("contenido").classList.toggle("sinMenu");
+
+        }
+
+        document.getElementById("formulario").onsubmit = function (event) {
+
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let semestre = document.getElementById("semestre").value;
+            let grupo = document.getElementById("grupo").value;
+            let motivo = document.getElementById("motivo").value;
+
+            let areas = document.querySelectorAll('input[name="area"]:checked');
+
+            let seleccion = "";
+
+            areas.forEach(function (area) {
+                seleccion += area.value + " ";
+            });
+
+            let experiencia = document.querySelector('input[name="experiencia"]:checked');
+
+            document.getElementById("resultado").innerText =
+                "Nombre: " + nombre + "\n" +
+                "Semestre: " + semestre + "\n" +
+                "Grupo: " + grupo + "\n" +
+                "Áreas de interés: " + seleccion + "\n" +
+                "Experiencia: " + (experiencia ? experiencia.value : "No especificada") + "\n" +
+                "Motivo: " + motivo;
+
+        };
+
+        document.getElementById("formulario").onsubmit = function (event) {
+
+            event.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let semestre = document.getElementById("semestre").value;
+            let grupo = document.getElementById("grupo").value;
+            let motivo = document.getElementById("motivo").value;
+
+            let areas = document.querySelectorAll('input[name="area"]:checked');
+            let seleccion = "";
+
+            areas.forEach(function (area) {
+                seleccion += area.value + " ";
+            });
+
+            let experiencia = document.querySelector('input[name="experiencia"]:checked');
+
+            document.getElementById("resultado").innerHTML =
+                "<h2>🎭 ¡Bienvenido al Club de Teatro!</h2>" +
+                "<p>Tu inscripción fue realizada correctamente.</p>" +
+                "<p><b>Nombre:</b> " + nombre + "</p>" +
+                "<p><b>Semestre:</b> " + semestre + "</p>" +
+                "<p><b>Grupo:</b> " + grupo + "</p>" +
+                "<p><b>Áreas de interés:</b> " + seleccion + "</p>" +
+                "<p><b>Experiencia:</b> " + (experiencia ? experiencia.value : "No especificada") + "</p>" +
+                "<p><b>Motivo:</b> " + motivo + "</p>" +
+                "<h3>¡Estamos felices de que formes parte de nuestro escenario! ✨</h3>";
+
+            document.getElementById("resultado").style.textAlign = "center";
+        };
+
+
+    </script>
+
+    <script>
+
+        function cambiarColor() {
+
+            var cortinas = document.getElementsByClassName("cortina");
+
+            var color = cortinas[0].style.backgroundColor;
+
+            if (color == "" || color == "rgb(110, 21, 26)") {
+                color = "#B32E33";
+            }
+            else if (color == "rgb(179, 46, 51)") {
+                color = "#CD9F65";
+            }
+            else if (color == "rgb(205, 159, 101)") {
+                color = "#240808";
+            }
+            else {
+                color = "#6E151A";
+            }
+
+            for (var i = 0; i < cortinas.length; i++) {
+                cortinas[i].style.backgroundColor = color;
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de teatro</title>
+
+    <style>
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #F0E6CB;
+            color: #240808;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #240808;
+        }
+
+        h1 {
+            color: #CD9F65;
+            font-size: 32px;
+        }
+
+        h3 {
+            color: #F0E6CB;
+            font-size: 22px;
+        }
+
+        header p {
+            color: #F0E6CB;
+        }
+
+        p {
+            text-align: center;
+            font-size: 19px;
+            line-height: 1.8;
+            margin: 20px auto;
+            max-width: 900px;
+            padding: 0 12px;
+        }
+
+        ol {
+            text-align: center;
+            color: #6E151A;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        li {
+            text-align: center;
+            font-size: 18px;
+            line-height: 2;
+            list-style-position: inside;
+            padding: 15px;
+            margin: 10px auto;
+            max-width: 850px;
+            border-radius: 12px;
+            transition: background-color 0.4s, transform 0.4s;
+        }
+
+        /* TRANSICION */
+
+        li:hover {
+            background-color: #CD9F65;
+            transform: scale(1.03);
+        }
+
+        /* TOOLTIP */
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .tooltip .mensaje {
+            visibility: hidden;
+            background-color: #6E151A;
+            color: #F0E6CB;
+            border: 2px solid #CD9F65;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: normal;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .tooltip:hover .mensaje {
+            visibility: visible;
+        }
+
+        /* EMOJI CON ILUMINACION */
+
+        .emoji-teatro {
+            text-align: center;
+            font-size: 45px;
+            margin: 15px auto;
+            cursor: pointer;
+            width: fit-content;
+            transition: 0.4s;
+        }
+
+        .emoji-teatro:hover {
+            transform: scale(1.3);
+            filter: drop-shadow(0 0 12px #CD9F65);
+        }
+
+        /* GALERIA */
+
+        .galeria {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 30px auto;
+        }
+
+        .galeria img {
+            width: 300px;
+            height: 210px;
+            object-fit: cover;
+            border: 6px solid #CD9F65;
+            border-radius: 15px;
+            padding: 5px;
+            background-color: #F7F0E2;
+            box-shadow: 0 4px 12px #6E151A;
+            transition: 0.4s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 18px #B32E33;
+        }
+
+        .galeria-tipos {
+            text-align: center;
+            margin: 30px auto;
+        }
+
+        .imagen-teatro {
+            width: 300px;
+            max-width: 85%;
+            height: 210px;
+            object-fit: cover;
+            border: 5px solid #CD9F65;
+            border-radius: 15px;
+            padding: 5px;
+            background-color: #F7F0E2;
+            margin: 10px;
+            opacity: 0.35;
+            transition: opacity 1s;
+        }
+
+        .imagen-teatro:hover {
+            opacity: 1;
+        }
+
+        /* RESPONSIVA */
+
+        @media (max-width: 768px) {
+
+            .emoji-teatro {
+                font-size: 40px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            h3 {
+                font-size: 18px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            li {
+                font-size: 16px;
+            }
+
+            .tooltip .mensaje {
+                white-space: normal;
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .galeria img {
+                width: 85%;
+                height: 190px;
+            }
+
+            .imagen-teatro {
+                width: 85%;
+                height: 190px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1 class="tooltip">
+        ✧ TIPOS DEL TEATRO ✧
+
+        <div class="emoji-teatro" title="¡Que comience la función!">
+            🎭
+        </div>
+
+        <span class="mensaje">
+            ¡Descubre las diferentes formas de teatro!
+        </span>
+    </h1>
+
+    <h3>Descubre los maravillosos talentos teatrales</h3>
+
+    <p>Un espacio para descubrir y compartir.</p>
+
+</header>
+
+<p>
+    El teatro se originó en rituales religiosos de antiguas civilizaciones
+    como Egipto y Grecia, donde entre los siglos VI y IV a. C. los griegos
+    desarrollaron el drama con figuras como Tespis, Esquilo, Sófocles y Eurípides.
+
+    <br><br>
+
+    Culturas antiguas como Egipto y Mesopotamia realizaron ceremonias
+    con música, danza y narración que funcionaron como precursoras del teatro.
+
+    <br><br>
+
+    En Egipto, se representaban mitos como el de Osiris,
+    considerados los primeros dramas documentados.
+</p>
+
+<ol>TIPOS DE TEATRO</ol>
+
+<ol>
+
+    <li>
+        Teatro dramático
+        <br>
+        Se centra en conflictos serios y emocionales, con obras clásicas y modernas.
+    </li>
+
+    <li>
+        Teatro de comedia
+        <br>
+        Presenta situaciones humorísticas y ligeras. Ejemplos clásicos incluyen obras de Aristófanes y Molière.
+    </li>
+
+    <li>
+        Teatro musical
+        <br>
+        Combina música, canto, diálogo y baile. Ejemplos: El fantasma de la ópera y Los Miserables.
+    </li>
+
+    <li>
+        Teatro infantil
+        <br>
+        Obras dirigidas a un público joven, con lenguaje accesible y temáticas educativas.
+    </li>
+
+</ol>
+
+<div class="galeria">
+
+    <img src="https://tse2.mm.bing.net/th/id/OIP.fUJZlC6KvKmxJEiBA4qH-QHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Representación teatral">
+
+    <img src="https://i.pinimg.com/736x/93/21/61/932161631527d3ffc048774778b97257.jpg" alt="Escenario de teatro">
+
+</div>
+
+<div class="galeria-tipos">
+
+    <img src="https://teatrolacarpa.com/wp-content/uploads/2024/07/Lope-de-Vega-teatro.webp" class="imagen-teatro" alt="Teatro de Lope de Vega">
+
+    <img src="https://cdn0.uncomo.com/es/posts/1/4/3/las_mejores_obras_de_teatro_de_la_historia_53341_orig.jpg" class="imagen-teatro" alt="Obras de teatro">
+
+</div>
+
+</body>
+</html>
+```
